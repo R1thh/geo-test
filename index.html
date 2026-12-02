@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lihat di Google Drive</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #0b57d0;
+            --blue-light: #d3e3fd;
+            --background: #f8fafd;
+            --surface: #ffffff;
+            --text: #1f1f1f;
+            --secondary: #5f6368;
+            --border: #e0e3e7;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Header */
+        .drive-header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+
+        .drive-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .drive-header h2 {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 21px;
+            font-weight: 400;
+            color: #444746;
+        }
+
+        .header-label {
+            margin-left: 8px;
+            font-size: 13px;
+            color: var(--secondary);
+        }
+
+        /* Main */
+        .container {
+            max-width: 1000px;
+            margin: 42px auto;
+            padding: 0 24px;
+        }
+
+        .page-title {
+            margin-bottom: 28px;
+        }
+
+        .page-title h1 {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin: 0 0 8px;
+        }
+
+        .page-title p {
+            color: var(--secondary);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .toolbar-left {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 10px 18px;
+            border-radius: 24px;
+            border: 1px solid #c4c7c5;
+            background: white;
+            color: #1f1f1f;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .btn:hover {
+            background: #f0f4f9;
+            box-shadow: 0 1px 3px rgba(0,0,0,.12);
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0842a0;
+            color: white;
+        }
+
+        /* File Card */
+        .file-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(60,64,67,.08);
+        }
+
+        .file-preview {
+            min-height: 320px;
+            background: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            padding: 30px;
+        }
+
+        .file-icon {
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            font-size: 36px;
+        }
+
+        .preview-text {
+            text-align: center;
+        }
+
+        .preview-text h3 {
+            font-family: 'Google Sans', sans-serif;
+            font-weight: 500;
+            font-size: 17px;
+            margin: 0 0 7px;
+        }
+
+        .preview-text p {
+            color: var(--secondary);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* File Information */
+        .file-info {
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .file-details {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .document-icon {
+            width: 42px;
+            height: 42px;
+            background: #e8f0fe;
+            color: var(--blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .file-name {
+            font-family: 'Google Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .file-meta {
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        /* Bottom Information */
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 18px;
+            margin-top: 20px;
+            background: #eaf2ff;
+            border-radius: 14px;
+            color: #174ea6;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .notice-icon {
+            font-size: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 35px 10px;
+            color: #80868b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .drive-header {
+                padding: 0 18px;
+            }
+
+            .container {
+                margin: 28px auto;
+                padding: 0 16px;
+            }
+
+            .page-title h1 {
+                font-size: 23px;
+            }
+
+            .toolbar {
+                align-items: stretch;
+            }
+
+            .toolbar-left {
+                width: 100%;
+            }
+
+            .toolbar .btn {
+                flex: 1;
+            }
+
+            .file-preview {
+                min-height: 250px;
+            }
+
+            .file-info {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .file-info .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="drive-header">
+        <img class="drive-logo"
+             src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"
+             alt="Google Drive">
+
+        <h2>Drive</h2>
+        <span class="header-label">File Preview</span>
+    </header>
+
+    <main class="container">
+
+        <section class="page-title">
+            <h1>Lihat file di Google Drive</h1>
+            <p>Pratinjau file dan akses dokumen melalui Google Drive.</p>
+        </section>
+
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <a href="#" class="btn btn-primary">
+                    ↗ Buka di Drive
+                </a>
+
+                <button class="btn" onclick="window.print()">
+                    ↓ Cetak
+                </button>
+            </div>
+        </div>
+
+        <section class="file-card">
+
+            <div class="file-preview">
+                <div class="file-icon">📄</div>
+
+                <div class="preview-text">
+                    <h3>Pratinjau tidak tersedia</h3>
+                    <p>Buka file menggunakan Google Drive untuk melihat isinya.</p>
+                </div>
+            </div>
+
+            <div class="file-info">
+                <div class="file-details">
+                    <div class="document-icon">📄</div>
+
+                    <div>
+                        <div class="file-name">Dokumen Saya</div>
+                        <div class="file-meta">
+                            File Google Drive · Dokumen
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="btn btn-primary">
+                    Lihat Dokumen ↗
+                </a>
+            </div>
+
+        </section>
+
+        <div class="notice">
+            <span class="notice-icon">ⓘ</span>
+            <div>
+                <strong>Informasi</strong><br>
+                File ini dibagikan melalui Google Drive.
+                Pastikan Anda memiliki izin akses untuk membuka dokumen.
+            </div>
+        </div>
+
+        <footer class="footer">
+            Powered by Google Drive
+        </footer>
+
+    </main>
+
+</body>
+</html>
