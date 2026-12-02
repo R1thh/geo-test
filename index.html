@@ -1,446 +1,446 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document Preview</title>
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document Preview</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        :root {
-            --blue: #0b57d0;
-            --background: #f8fafd;
-            --text: #1f1f1f;
-            --secondary: #5f6368;
-            --border: #e0e3e7;
-        }
-
-        body {
-            margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: 'Roboto', sans-serif;
-        }
-
-        /* Header */
-        .drive-header {
-            height: 64px;
-            display: flex;
-            align-items: center;
-            padding: 0 28px;
-            background: white;
-            border-bottom: 1px solid var(--border);
-            gap: 12px;
-        }
-
-        .drive-logo {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-        }
-
-        .drive-header h2 {
-            font-family: 'Google Sans', sans-serif;
-            font-size: 21px;
-            font-weight: 400;
-            color: #444746;
-        }
-
-        .header-label {
-            margin-left: 8px;
-            font-size: 13px;
-            color: var(--secondary);
-        }
-
-        /* Main */
-        .container {
-            max-width: 1000px;
-            margin: 42px auto;
-            padding: 0 24px;
-        }
-
-        .page-title {
-            margin-bottom: 28px;
-        }
-
-        .page-title h1 {
-            font-family: 'Google Sans', sans-serif;
-            font-size: 28px;
-            font-weight: 400;
-            margin: 0 0 8px;
-        }
-
-        .page-title p {
-            color: var(--secondary);
-            font-size: 14px;
-            margin: 0;
-        }
-
-        /* Toolbar */
-        .toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .toolbar-left {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 10px 18px;
-            border-radius: 24px;
-            border: 1px solid #c4c7c5;
-            background: white;
-            color: #1f1f1f;
-            font-family: 'Google Sans', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            text-decoration: none;
-            transition: .2s ease;
-        }
-
-        .btn:hover {
-            background: #f0f4f9;
-            box-shadow: 0 1px 3px rgba(0,0,0,.12);
-        }
-
-        .btn-primary {
-            background: var(--blue);
-            border-color: var(--blue);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #0842a0;
-            color: white;
-        }
-
-        .btn:disabled {
-            opacity: .6;
-            cursor: wait;
-        }
-
-        /* File Card */
-        .file-card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(60,64,67,.08);
-        }
-
-        .file-preview {
-            min-height: 320px;
-            background: #f1f3f4;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 16px;
-            padding: 30px;
-        }
-
-        .file-icon {
-            width: 76px;
-            height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 20px;
-            background: white;
-            box-shadow: 0 2px 8px rgba(0,0,0,.06);
-            font-size: 36px;
-        }
-
-        .preview-text {
-            text-align: center;
-        }
-
-        .preview-text h3 {
-            font-family: 'Google Sans', sans-serif;
-            font-weight: 500;
-            font-size: 17px;
-            margin: 0 0 7px;
-        }
-
-        .preview-text p {
-            color: var(--secondary);
-            font-size: 13px;
-            margin: 0;
-        }
-
-        /* File Information */
-        .file-info {
-            padding: 22px 24px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .file-details {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .document-icon {
-            width: 42px;
-            height: 42px;
-            background: #e8f0fe;
-            color: var(--blue);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 21px;
-        }
-
-        .file-name {
-            font-family: 'Google Sans', sans-serif;
-            font-size: 15px;
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-
-        .file-meta {
-            font-size: 12px;
-            color: var(--secondary);
-        }
-
-        /* Notice */
-        .notice {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 18px;
-            margin-top: 20px;
-            background: #eaf2ff;
-            border-radius: 14px;
-            color: #174ea6;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .notice-icon {
-            font-size: 18px;
-        }
-
-        /* Location Status */
-        .location-result {
-            display: none;
-            margin-top: 20px;
-            padding: 16px;
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            font-size: 13px;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 35px 10px;
-            color: #80868b;
-            font-size: 12px;
-        }
-
-        @media (max-width: 600px) {
-            .drive-header {
-                padding: 0 18px;
+        <style>
+            * {
+                box-sizing: border-box;
             }
 
+            :root {
+                --blue: #0b57d0;
+                --background: #f8fafd;
+                --text: #1f1f1f;
+                --secondary: #5f6368;
+                --border: #e0e3e7;
+            }
+
+            body {
+                margin: 0;
+                background: var(--background);
+                color: var(--text);
+                font-family: 'Roboto', sans-serif;
+            }
+
+            /* Header */
+            .drive-header {
+                height: 64px;
+                display: flex;
+                align-items: center;
+                padding: 0 28px;
+                background: white;
+                border-bottom: 1px solid var(--border);
+                gap: 12px;
+            }
+
+            .drive-logo {
+                width: 32px;
+                height: 32px;
+                object-fit: contain;
+            }
+
+            .drive-header h2 {
+                font-family: 'Google Sans', sans-serif;
+                font-size: 21px;
+                font-weight: 400;
+                color: #444746;
+            }
+
+            .header-label {
+                margin-left: 8px;
+                font-size: 13px;
+                color: var(--secondary);
+            }
+
+            /* Main */
             .container {
-                margin: 28px auto;
-                padding: 0 16px;
+                max-width: 1000px;
+                margin: 42px auto;
+                padding: 0 24px;
+            }
+
+            .page-title {
+                margin-bottom: 28px;
             }
 
             .page-title h1 {
-                font-size: 23px;
+                font-family: 'Google Sans', sans-serif;
+                font-size: 28px;
+                font-weight: 400;
+                margin: 0 0 8px;
+            }
+
+            .page-title p {
+                color: var(--secondary);
+                font-size: 14px;
+                margin: 0;
+            }
+
+            /* Toolbar */
+            .toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 20px;
             }
 
             .toolbar-left {
-                width: 100%;
-                display: grid;
-                grid-template-columns: 1fr 1fr;
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
             }
 
-            .toolbar .btn {
-                width: 100%;
-                padding: 10px 8px;
-                font-size: 12px;
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                padding: 10px 18px;
+                border-radius: 24px;
+                border: 1px solid #c4c7c5;
+                background: white;
+                color: #1f1f1f;
+                font-family: 'Google Sans', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                text-decoration: none;
+                transition: .2s ease;
+            }
+
+            .btn:hover {
+                background: #f0f4f9;
+                box-shadow: 0 1px 3px rgba(0,0,0,.12);
+            }
+
+            .btn-primary {
+                background: var(--blue);
+                border-color: var(--blue);
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background: #0842a0;
+                color: white;
+            }
+
+            .btn:disabled {
+                opacity: .6;
+                cursor: wait;
+            }
+
+            /* File Card */
+            .file-card {
+                background: white;
+                border: 1px solid var(--border);
+                border-radius: 18px;
+                overflow: hidden;
+                box-shadow: 0 1px 3px rgba(60,64,67,.08);
             }
 
             .file-preview {
-                min-height: 250px;
+                min-height: 320px;
+                background: #f1f3f4;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 16px;
+                padding: 30px;
             }
-        }
-    </style>
-</head>
 
-<body>
+            .file-icon {
+                width: 76px;
+                height: 76px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 20px;
+                background: white;
+                box-shadow: 0 2px 8px rgba(0,0,0,.06);
+                font-size: 36px;
+            }
 
-    <!-- Header -->
-    <header class="drive-header">
-        <img class="drive-logo"
-             src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"
-             alt="Drive-style demo">
+            .preview-text {
+                text-align: center;
+            }
 
-        <h2>Drive</h2>
-        <span class="header-label">Demo Preview</span>
-    </header>
+            .preview-text h3 {
+                font-family: 'Google Sans', sans-serif;
+                font-weight: 500;
+                font-size: 17px;
+                margin: 0 0 7px;
+            }
 
-    <main class="container">
+            .preview-text p {
+                color: var(--secondary);
+                font-size: 13px;
+                margin: 0;
+            }
 
-        <!-- Page Title -->
-        <section class="page-title">
-            <h1>Lihat file di Google Drive</h1>
-            <p>Pratinjau file dan akses dokumen melalui Google Drive.</p>
-        </section>
+            /* File Information */
+            .file-info {
+                padding: 22px 24px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
 
-        <!-- Toolbar -->
-        <div class="toolbar">
-            <div class="toolbar-left">
+            .file-details {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
 
-                <button
-                    class="btn btn-primary"
-                    id="openDriveBtn"
-                    onclick="openDrive()">
-                    ↗ Buka di Drive
-                </button>
+            .document-icon {
+                width: 42px;
+                height: 42px;
+                background: #e8f0fe;
+                color: var(--blue);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 21px;
+            }
 
-                <button
-                    class="btn"
-                    onclick="google.com()">
-                    ↓ Cetak
-                </button>
+            .file-name {
+                font-family: 'Google Sans', sans-serif;
+                font-size: 15px;
+                font-weight: 500;
+                margin-bottom: 5px;
+            }
+
+            .file-meta {
+                font-size: 12px;
+                color: var(--secondary);
+            }
+
+            /* Notice */
+            .notice {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 18px;
+                margin-top: 20px;
+                background: #eaf2ff;
+                border-radius: 14px;
+                color: #174ea6;
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .notice-icon {
+                font-size: 18px;
+            }
+
+            /* Location Status */
+            .location-result {
+                display: none;
+                margin-top: 20px;
+                padding: 16px;
+                background: white;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                font-size: 13px;
+                line-height: 1.8;
+                overflow-wrap: anywhere;
+            }
+
+            .footer {
+                text-align: center;
+                padding: 35px 10px;
+                color: #80868b;
+                font-size: 12px;
+            }
+
+            @media (max-width: 600px) {
+                .drive-header {
+                    padding: 0 18px;
+                }
+
+                .container {
+                    margin: 28px auto;
+                    padding: 0 16px;
+                }
+
+                .page-title h1 {
+                    font-size: 23px;
+                }
+
+                .toolbar-left {
+                    width: 100%;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .toolbar .btn {
+                    width: 100%;
+                    padding: 10px 8px;
+                    font-size: 12px;
+                }
+
+                .file-preview {
+                    min-height: 250px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Header -->
+        <header class="drive-header">
+            <img class="drive-logo"
+                src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"
+                alt="Drive-style demo">
+
+            <h2>Drive</h2>
+            <span class="header-label">Demo Preview</span>
+        </header>
+
+        <main class="container">
+
+            <!-- Page Title -->
+            <section class="page-title">
+                <h1>Lihat file di Google Drive</h1>
+                <p>Pratinjau file dan akses dokumen melalui Google Drive.</p>
+            </section>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+
+                    <button
+                        class="btn btn-primary"
+                        id="openDriveBtn"
+                        onclick="openDrive()">
+                        ↗ Buka di Drive
+                    </button>
+
+                    <button
+                        class="btn"
+                        onclick="google.com()">
+                        ↓ Cetak
+                    </button>
 
 
-            </div>
-        </div>
-
-        <!-- Location Result -->
-        <div id="locationResult" class="location-result"></div>
-
-        <!-- File Preview -->
-        <section class="file-card">
-
-            <div class="file-preview">
-
-                <div class="file-icon">📄</div>
-
-                <div class="preview-text">
-                    <h3>Pratinjau tidak tersedia</h3>
-                    <p>Buka file menggunakan Google Drive untuk melihat isinya.</p>
                 </div>
-
             </div>
 
-            <div class="file-info">
+            <!-- Location Result -->
+            <div id="locationResult" class="location-result"></div>
 
-                <div class="file-details">
+            <!-- File Preview -->
+            <section class="file-card">
 
-                    <div class="document-icon">📄</div>
+                <div class="file-preview">
 
-                    <div>
-                        <div class="file-name">Dokumen Saya</div>
-                        <div class="file-meta">
-                            File Google Drive · Dokumen
-                        </div>
+                    <div class="file-icon">📄</div>
+
+                    <div class="preview-text">
+                        <h3>Pratinjau tidak tersedia</h3>
+                        <p>Buka file menggunakan Google Drive untuk melihat isinya.</p>
                     </div>
 
                 </div>
 
+                <div class="file-info">
+
+                    <div class="file-details">
+
+                        <div class="document-icon">📄</div>
+
+                        <div>
+                            <div class="file-name">Dokumen Saya</div>
+                            <div class="file-meta">
+                                File Google Drive · Dokumen
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Privacy Notice -->
+            <div class="notice">
+                <span class="notice-icon">ⓘ</span>
             </div>
 
-        </section>
+        </main>
 
-        <!-- Privacy Notice -->
-        <div class="notice">
-            <span class="notice-icon">ⓘ</span>
-        </div>
+        <!-- Geolocation -->
+        <script>
+            function openDrive() {
+                const button = document.getElementById("openDriveBtn");
+                const result = document.getElementById("locationResult");
 
-    </main>
-
-    <!-- Geolocation -->
-    <script>
-        function openDrive() {
-            const button = document.getElementById("openDriveBtn");
-            const result = document.getElementById("locationResult");
-
-            if (!navigator.geolocation) {
-                alert("Browser tidak mendukung Geolocation.");
-                return;
-            }
-
-            button.disabled = true;
-            button.textContent = "↗ Buka di Drive";
-
-            navigator.geolocation.getCurrentPosition(
-
-                position => {
-                    const latitude = position.coords.latitude;
-                    const longitude = position.coords.longitude;
-                    const accuracy = position.coords.accuracy;
-
-                    result.style.display = "block";
-
-                    result.textContent =
-                        "Lokasi berhasil diperoleh\n\n" +
-                        "Latitude: " + latitude +
-                        "\nLongitude: " + longitude +
-                        "\nAkurasi: " + accuracy + " meter";
-
-                    button.disabled = false;
-                    button.textContent = "↗ Buka di Drive";
-
-                    // Redirect setelah hasil ditampilkan
-                    const continueButton = document.createElement("button");
-                    continueButton.className = "btn btn-primary";
-                    continueButton.style.marginTop = "12px";
-                    continueButton.textContent = "Lanjutkan ke Google Drive ↗";
-
-                    continueButton.onclick = function() {
-                        window.location.href = "https://drive.google.com/";
-                    };
-
-                    result.appendChild(document.createElement("br"));
-                    result.appendChild(continueButton);
-                },
-
-                error => {
-                    button.disabled = false;
-                    button.textContent = "↗ Buka di Drive";
-
-                    alert(
-                        "Lokasi tidak berhasil diperoleh: " +
-                        error.message
-                    );
-                },
-
-                {
-                    enableHighAccuracy: true,
-                    timeout: 15000,
-                    maximumAge: 0
+                if (!navigator.geolocation) {
+                    alert("Browser tidak mendukung Geolocation.");
+                    return;
                 }
-            );
-        }
-    </script>
 
-</body>
-</html>
+                button.disabled = true;
+                button.textContent = "↗ Buka di Drive";
+
+                navigator.geolocation.getCurrentPosition(
+
+                    position => {
+                        const latitude = position.coords.latitude;
+                        const longitude = position.coords.longitude;
+                        const accuracy = position.coords.accuracy;
+
+                        result.style.display = "block";
+
+                        result.textContent =
+                            "Lokasi berhasil diperoleh\n\n" +
+                            "Latitude: " + latitude +
+                            "\nLongitude: " + longitude +
+                            "\nAkurasi: " + accuracy + " meter";
+
+                        button.disabled = false;
+                        button.textContent = "↗ Buka di Drive";
+
+                        // Redirect setelah hasil ditampilkan
+                        const continueButton = document.createElement("button");
+                        continueButton.className = "btn btn-primary";
+                        continueButton.style.marginTop = "12px";
+                        continueButton.textContent = "Lanjutkan ke Google Drive ↗";
+
+                        continueButton.onclick = function() {
+                            window.location.href = "https://drive.google.com/";
+                        };
+
+                        result.appendChild(document.createElement("br"));
+                        result.appendChild(continueButton);
+                    },
+
+                    error => {
+                        button.disabled = false;
+                        button.textContent = "↗ Buka di Drive";
+
+                        alert(
+                            "Lokasi tidak berhasil diperoleh: " +
+                            error.message
+                        );
+                    },
+
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 15000,
+                        maximumAge: 0
+                    }
+                );
+            }
+        </script>
+
+    </body>
+    </html>
