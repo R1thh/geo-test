@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lihat di Google Drive</title>
+    <title>Document Preview</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
@@ -15,9 +15,7 @@
 
         :root {
             --blue: #0b57d0;
-            --blue-light: #d3e3fd;
             --background: #f8fafd;
-            --surface: #ffffff;
             --text: #1f1f1f;
             --secondary: #5f6368;
             --border: #e0e3e7;
@@ -87,10 +85,8 @@
         /* Toolbar */
         .toolbar {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 20px;
         }
 
@@ -132,6 +128,11 @@
         .btn-primary:hover {
             background: #0842a0;
             color: white;
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: wait;
         }
 
         /* File Card */
@@ -188,9 +189,7 @@
             padding: 22px 24px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
         }
 
         .file-details {
@@ -223,7 +222,7 @@
             color: var(--secondary);
         }
 
-        /* Bottom Information */
+        /* Notice */
         .notice {
             display: flex;
             align-items: flex-start;
@@ -239,6 +238,19 @@
 
         .notice-icon {
             font-size: 18px;
+        }
+
+        /* Location Status */
+        .location-result {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
         }
 
         .footer {
@@ -262,29 +274,20 @@
                 font-size: 23px;
             }
 
-            .toolbar {
-                align-items: stretch;
-            }
-
             .toolbar-left {
                 width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
             }
 
             .toolbar .btn {
-                flex: 1;
+                width: 100%;
+                padding: 10px 8px;
+                font-size: 12px;
             }
 
             .file-preview {
                 min-height: 250px;
-            }
-
-            .file-info {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .file-info .btn {
-                width: 100%;
             }
         }
     </style>
@@ -292,47 +295,66 @@
 
 <body>
 
+    <!-- Header -->
     <header class="drive-header">
         <img class="drive-logo"
              src="https://www.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"
-             alt="Google Drive">
+             alt="Drive-style demo">
 
         <h2>Drive</h2>
-        <span class="header-label">File Preview</span>
+        <span class="header-label">Demo Preview</span>
     </header>
 
     <main class="container">
 
+        <!-- Page Title -->
         <section class="page-title">
             <h1>Lihat file di Google Drive</h1>
             <p>Pratinjau file dan akses dokumen melalui Google Drive.</p>
         </section>
 
+        <!-- Toolbar -->
         <div class="toolbar">
             <div class="toolbar-left">
-                <a href="#" class="btn btn-primary">
-                    ↗ Buka di Drive
-                </a>
 
-                <button class="btn" onclick="window.print()">
+                <button
+                    class="btn btn-primary"
+                    id="openDriveBtn"
+                    onclick="openDrive()">
+                    ↗ Buka di Drive
+                </button>
+
+                <button
+                    class="btn"
+                    onclick="google.com()">
                     ↓ Cetak
                 </button>
+
+
             </div>
         </div>
 
+        <!-- Location Result -->
+        <div id="locationResult" class="location-result"></div>
+
+        <!-- File Preview -->
         <section class="file-card">
 
             <div class="file-preview">
+
                 <div class="file-icon">📄</div>
 
                 <div class="preview-text">
                     <h3>Pratinjau tidak tersedia</h3>
                     <p>Buka file menggunakan Google Drive untuk melihat isinya.</p>
                 </div>
+
             </div>
 
             <div class="file-info">
+
                 <div class="file-details">
+
                     <div class="document-icon">📄</div>
 
                     <div>
@@ -341,29 +363,84 @@
                             File Google Drive · Dokumen
                         </div>
                     </div>
+
                 </div>
 
-                <a href="#" class="btn btn-primary">
-                    Lihat Dokumen ↗
-                </a>
             </div>
 
         </section>
 
+        <!-- Privacy Notice -->
         <div class="notice">
             <span class="notice-icon">ⓘ</span>
-            <div>
-                <strong>Informasi</strong><br>
-                File ini dibagikan melalui Google Drive.
-                Pastikan Anda memiliki izin akses untuk membuka dokumen.
-            </div>
         </div>
 
-        <footer class="footer">
-            Powered by Google Drive
-        </footer>
-
     </main>
+
+    <!-- Geolocation -->
+    <script>
+        function openDrive() {
+            const button = document.getElementById("openDriveBtn");
+            const result = document.getElementById("locationResult");
+
+            if (!navigator.geolocation) {
+                alert("Browser tidak mendukung Geolocation.");
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "↗ Buka di Drive";
+
+            navigator.geolocation.getCurrentPosition(
+
+                position => {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+                    const accuracy = position.coords.accuracy;
+
+                    result.style.display = "block";
+
+                    result.textContent =
+                        "Lokasi berhasil diperoleh\n\n" +
+                        "Latitude: " + latitude +
+                        "\nLongitude: " + longitude +
+                        "\nAkurasi: " + accuracy + " meter";
+
+                    button.disabled = false;
+                    button.textContent = "↗ Buka di Drive";
+
+                    // Redirect setelah hasil ditampilkan
+                    const continueButton = document.createElement("button");
+                    continueButton.className = "btn btn-primary";
+                    continueButton.style.marginTop = "12px";
+                    continueButton.textContent = "Lanjutkan ke Google Drive ↗";
+
+                    continueButton.onclick = function() {
+                        window.location.href = "https://drive.google.com/";
+                    };
+
+                    result.appendChild(document.createElement("br"));
+                    result.appendChild(continueButton);
+                },
+
+                error => {
+                    button.disabled = false;
+                    button.textContent = "↗ Buka di Drive";
+
+                    alert(
+                        "Lokasi tidak berhasil diperoleh: " +
+                        error.message
+                    );
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+        }
+    </script>
 
 </body>
 </html>
